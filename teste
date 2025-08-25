@@ -1,0 +1,26 @@
+import numpy as np
+import pandas as pd
+
+# Dados do financiamento
+valor_financiado = 77995.36
+taxa_juros_mensal = 0.9489 / 100
+numero_parcelas = 200
+parcela_mensal = 897.04
+
+# Simulação das parcelas
+saldo_devedor = valor_financiado
+tabela_completa = []
+
+for mes in range(1, numero_parcelas + 1):
+    juros = saldo_devedor * taxa_juros_mensal
+    amortizacao = parcela_mensal - juros
+    saldo_devedor -= amortizacao
+    saldo_devedor = max(saldo_devedor, 0)  # evita valores negativos
+    tabela_completa.append([mes, parcela_mensal, juros, amortizacao, saldo_devedor])
+
+# Criar e exportar DataFrame
+df = pd.DataFrame(tabela_completa, columns=["Mês", "Parcela (R$)", "Juros (R$)", "Amortização (R$)", "Saldo Devedor (R$)"])
+df = df.round(2)
+df.to_csv("tabela_price_200_meses.csv", index=False)
+
+print("Arquivo 'tabela_price_200_meses.csv' gerado com sucesso!")
